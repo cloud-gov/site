@@ -1,0 +1,253 @@
+---
+import Layout from "../layouts/Layout.astro";
+import BrandChecklist from "../components/BrandChecklist.astro";
+import Subscribe from "../components/Subscribe.astro";
+import sitewide from "../data/sitewide.yaml";
+import cloudLogo from "../assets/logo-cloud-gov.svg";
+import pagesLogo from "../assets/logo-cloud-pages.svg";
+import workshopLogo from "../assets/logo-cloud-workshop.svg";
+import usageIllustration from "../assets/illustrations/Illustration-Usage.svg";
+import creationIllustration from "../assets/illustrations/Illustration-Creation.svg";
+import checklistIllustration from "../assets/illustrations/Checklist.svg";
+import documentIcon from "../assets/illustrations/Document-Icon.svg";
+import atoIllustration from "../assets/illustrations/ATO.svg";
+
+const base = import.meta.env.BASE_URL;
+const logos = [
+  { name: "Cloud.gov", src: cloudLogo.src, reverse: "logo-cloud-gov-horizontal-reverse.svg", alignedReverse: "logo-cloud-gov-reverse.png" },
+  { name: "Cloud.gov Pages", src: pagesLogo.src, reverse: "logo-cloud-pages-horizontal-reverse.svg", alignedReverse: "logo-cloud-pages-reverse.png" },
+  { name: "Cloud.gov Workshop", src: workshopLogo.src, reverse: "logo-cloud-workshop-horizontal-reverse.svg", alignedReverse: "logo-cloud-workshop-reverse.png" },
+];
+const correctExamples = [
+  { image: "correct-white.png", text: "Use white background" },
+  { image: "correct-light.png", text: "Use solid color background" },
+  { image: "correct-dark.png", text: "Use light logo for dark background" },
+];
+const incorrectExamples = [
+  { image: "stretched.png", text: "Alter shape or angle of logo" },
+  { image: "drop-shadow.png", text: "Apply effects to the logo" },
+  { image: "cropped.png", text: "Crop logo" },
+  { image: "low-contrast.png", text: "Use contrast ratio less than 4.5:1" },
+  { image: "photo-background.png", text: "Use on top of photos" },
+  { image: "patterned-background.png", text: "Use patterned backgrounds" },
+];
+const palettes = [
+  { name: "Cloud.gov", color: "#0050D8", rgb: "0, 80, 216", cmyk: "100%, 63%, 0%, 15%", shades: ["#004A99", "#4D8FE0", "#A6C9F2", "#E5F0FC"] },
+  { name: "Cloud.gov Pages", color: "#0FADD0", rgb: "15, 173, 208", cmyk: "93%, 17%, 0%, 18%", shades: ["#037D99", "#4DC4DE", "#A6E3EF", "#E5F7FB"] },
+  { name: "Cloud.gov Workshop", color: "#FF580A", rgb: "255, 88, 10", cmyk: "0%, 65%, 96%, 0%", shades: ["#C43E00", "#FF8A54", "#FFC5AA", "#FFF0E8"] },
+];
+const typography = [
+  { name: "Hero Title", className: "brand-scale-hero text-bold", detail: "Inter; 64px; bold" },
+  { name: "Page Title", className: "brand-scale-page text-bold", detail: "Inter; 48px; bold" },
+  { name: "Heading 1", className: "brand-scale-heading-1 text-semibold", detail: "Inter; 40px; semi-bold" },
+  { name: "Heading 2", className: "brand-scale-heading-2 text-semibold", detail: "Inter; 32px; semi-bold" },
+  { name: "Heading 3", className: "brand-scale-heading-3 text-bold", detail: "Inter; 24px; bold" },
+  { name: "Heading 4", className: "brand-scale-body text-bold", detail: "Inter; 16px; bold" },
+  { name: "Body", className: "brand-scale-body text-normal", detail: "Inter; 16px; regular" },
+];
+const contentRules = [
+  { correct: true, text: "Capitalize the “C” in Cloud.gov" },
+  { correct: true, text: "Include the “.gov” when referring to the organization or our product: “Cloud dot gov provides secure cloud infrastructure.”" },
+  { correct: true, text: "Be clear, direct, trustworthy, knowledgeable, proactive, and helpful" },
+  { correct: true, text: "Keep communication simple, look for what makes us different, and focus on the customer’s perspective" },
+];
+const illustrationUsage = [
+  { correct: true, text: "Use illustrations to subtly communicate areas of work" },
+  { correct: true, text: "Create intentional collections of illustrations for your communication goals" },
+  { correct: true, text: "Organize the elements into a diagram when useful, e.g.", link: { text: "ATO process illustration", url: atoIllustration.src }, suffix: ". Include alt text for diagrams." },
+  { correct: false, text: "Manipulate the illustrations - rotate, distort, etc." },
+  { correct: false, text: "Use illustrations in place of our logo" },
+  { correct: false, text: "Use illustrations in the main flow of information on a page - requires too much cognitive load" },
+  { correct: false, text: "Use illustrations as icons" },
+];
+const illustrationCreation = [
+  { correct: true, text: "Compose new illustrations by arranging a collection of elements on an orthographic perspective grid with a 106° angle." },
+  { correct: true, text: "Use associated brand color as accent shade when creating illustrations" },
+  { correct: true, text: "Use minimal details and balance the stroke weight and scale with the Cloud.gov illustration library" },
+  { correct: false, text: "Use illustrations as icons" },
+  { correct: false, text: "Manipulate the illustrations - rotate, distort, etc." },
+];
+const iconRules = [
+  { correct: true, text: "Use icons when their meaning is clear to the user and consistent throughout the product" },
+  { correct: true, text: "Use icons to convey meaning quickly" },
+  { correct: true, text: "Use icons to represent an action or object" },
+  { correct: true, text: "Refer to", link: { text: "USWDS", url: "https://designsystem.digital.gov/components/icon/" }, suffix: " (which uses Material Design) for additional icons" },
+  { correct: false, text: "Use more than one icon at one time/to represent one action" },
+];
+---
+
+<Layout title="Cloud.gov Brand Guidelines" description="Guidelines for Cloud.gov logos, colors, typography, content, illustrations, and icons.">
+  <main id="main-content" class="text-base-darkest brand-scale-heading-3">
+    <section class="usa-section bg-primary-lightest" aria-labelledby="brand-title">
+      <div class="grid-container">
+        <h1 id="brand-title" class="font-sans-3xl margin-top-0 margin-bottom-2">Cloud.gov Brand Guidelines</h1>
+        <p class="measure-5 margin-bottom-0">These core brand elements help us communicate the identity of Cloud.gov clearly and consistently.</p>
+      </div>
+    </section>
+
+    <section class="usa-section" aria-labelledby="logos-title">
+      <div class="grid-container">
+        <h2 id="logos-title" class="font-sans-xl margin-top-0 margin-bottom-4">Logos</h2>
+        <div class="brand-logo-columns">
+          <div class="brand-logo-column padding-y-4">
+            <h3 class="brand-scale-heading-3 text-bold margin-top-0 margin-bottom-2">Primary logos</h3>
+            <p class="measure-3 margin-top-0 margin-bottom-4">Use the primary horizontal logos on white or light-colored backgrounds to create sufficient contrast and ensure readability.</p>
+            {logos.map((logo) => <div class="display-flex flex-align-center padding-y-3"><img src={logo.src} alt={logo.name} class="display-block height-8 width-auto maxw-full" /></div>)}
+          </div>
+          <div class="brand-logo-column bg-base-darkest text-white padding-4">
+            <h3 class="brand-scale-heading-3 text-bold margin-top-0 margin-bottom-2">Logos for dark backgrounds</h3>
+            <p class="measure-3 margin-top-0 margin-bottom-4">Use the logos with white text on dark backgrounds to create sufficient contrast and ensure readability.</p>
+            {logos.map((logo) => <div class="display-flex flex-align-center padding-y-3"><img src={`${base}assets/img/brand-guidelines/${logo.alignedReverse}`} alt={`${logo.name}, reverse logo`} class="display-block height-8 width-auto maxw-full" /></div>)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="usa-section bg-primary-lightest" aria-labelledby="usage-title">
+      <div class="grid-container">
+        <h2 id="usage-title" class="font-sans-xl margin-top-0 margin-bottom-4">Logo Usage</h2>
+        <h3 class="brand-scale-heading-3 text-bold">Correct usage</h3>
+        <p class="measure-5">Use the logos, unaltered, on solid-color backgrounds that provide sufficient contrast. Use a contrast ratio of at least 4.5:1 for surrounding text.</p>
+        <div class="grid-row grid-gap-3">
+          {correctExamples.map((example) => (
+            <div class="tablet:grid-col-4 margin-bottom-3">
+              <div class="border-1px border-success border-bottom-05">
+                <img src={`${base}assets/img/brand-guidelines/${example.image}`} alt="Cloud.gov logo" class="display-block width-full height-auto" width="480" height="210" loading="lazy" />
+              </div>
+              <div class="margin-top-1 font-sans-xs"><BrandChecklist items={[{ correct: true, text: example.text }]} uppercaseLabels /></div>
+            </div>
+          ))}
+        </div>
+        <h3 class="brand-scale-heading-3 text-bold margin-top-4">Incorrect Usage Examples</h3>
+        <div class="grid-row grid-gap-3">
+          {incorrectExamples.map((example) => (
+            <div class="tablet:grid-col-4 margin-bottom-3">
+              <div class="border-1px border-error border-bottom-05">
+                <img src={`${base}assets/img/brand-guidelines/${example.image}`} alt={`Incorrect usage: ${example.text}`} class="display-block width-full height-auto" width="480" height="210" loading="lazy" />
+              </div>
+              <div class="margin-top-1 font-sans-xs"><BrandChecklist items={[{ correct: false, text: example.text }]} uppercaseLabels /></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="usa-section" aria-labelledby="colors-title">
+      <div class="grid-container">
+        <h2 id="colors-title" class="font-sans-xl margin-top-0 margin-bottom-4">Brand Colors</h2>
+        <h3 class="brand-scale-heading-3 text-bold">Color Harmony</h3>
+        <p class="measure-5">All Cloud.gov brands use a monochromatic color harmony. Tints and shades of the primary brand color are permitted and used regularly, as well.</p>
+        <div class="grid-row grid-gap-4 margin-top-4">
+          {palettes.map((palette) => (
+            <div class="tablet:grid-col-4 margin-bottom-4 tablet:margin-bottom-0">
+              <h4 class="brand-scale-heading-3 text-bold margin-top-0 margin-bottom-1">{palette.name}</h4>
+              <p class="font-sans-xs text-bold margin-y-1">Base Color</p>
+              <svg class="display-block width-full height-4" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill={palette.color} /></svg>
+              <dl class="font-sans-xs line-height-sans-5">
+                <dt class="text-bold display-inline">HEX: </dt><dd class="display-inline margin-left-0">{palette.color}<br /></dd>
+                <dt class="text-bold display-inline">RGB: </dt><dd class="display-inline margin-left-0">{palette.rgb}<br /></dd>
+                <dt class="text-bold display-inline">CMYK: </dt><dd class="display-inline margin-left-0">{palette.cmyk}</dd>
+              </dl>
+              <p class="font-sans-xs">Examples of base color tints and shades</p>
+              {palette.shades.map((shade) => <svg class="display-block width-full height-3 margin-bottom-05" role="img" aria-label={`Color shade ${shade}`}><rect width="100%" height="100%" fill={shade} /></svg>)}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="usa-section bg-primary-lightest" aria-labelledby="typography-title">
+      <div class="grid-container">
+        <h2 id="typography-title" class="font-sans-xl margin-top-0 margin-bottom-4">Typography</h2>
+        <p>The Cloud.gov logos use the typeface Avenir. Avenir is available with a license from Adobe. The official typeface used by Cloud.gov is Inter. Inter’s contemporary, sans-serif design prioritizes legibility.</p>
+        <h3 class="brand-scale-heading-3 text-bold margin-top-4">Inter</h3>
+        <div class="grid-row grid-gap-6">
+          <div class="tablet:grid-col-6">
+            <p class="font-sans-md measure-3 margin-top-0">Inter is a variable font family carefully crafted &amp; designed for computer screens. This typeface features a tall x-height to aid in readability of mixed-case and lower-case text. This typeface is used throughout the Cloud.gov products and communication for large display as well as headings and body copy. Inter is available from <a class="usa-link" href="https://fonts.google.com/specimen/Inter">Google Fonts</a>, and is free to use.</p>
+          </div>
+          <div class="tablet:grid-col-6 margin-top-4 tablet:margin-top-0">
+            <p class="font-sans-xs text-bold margin-top-0 margin-bottom-0">Inter Regular:</p>
+            <p class="font-sans-xs margin-top-0">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />{'1234567890 (~!@#$%^&*}'}</p>
+            <p class="font-sans-xs text-bold margin-bottom-0">Inter Italic:</p>
+            <p class="font-sans-xs text-italic margin-top-0">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />{'1234567890 (~!@#$%^&*}'}</p>
+            <p class="font-sans-xs text-bold margin-bottom-0">Inter Bold:</p>
+            <p class="font-sans-xs text-bold margin-top-0">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />abcdefghijklmnopqrstuvwxyz<br />{'1234567890 (~!@#$%^&*}'}</p>
+          </div>
+        </div>
+        <h3 class="brand-scale-heading-3 text-bold margin-top-5">Typographic Scale</h3>
+        <div class="grid-row grid-gap-6">
+          <div class="tablet:grid-col-6">
+            {typography.slice(0, 3).map((type) => <div class="margin-bottom-4"><p class={`${type.className} line-height-sans-2 margin-y-0`}>{type.name}</p><p class="brand-scale-body margin-top-1 margin-bottom-0">{type.detail}</p></div>)}
+          </div>
+          <div class="tablet:grid-col-6">
+            {typography.slice(3).map((type) => <div class="margin-bottom-4"><p class={`${type.className} line-height-sans-2 margin-y-0`}>{type.name}</p><p class="brand-scale-body margin-top-1 margin-bottom-0">{type.detail}</p></div>)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="usa-section" aria-labelledby="content-title">
+      <div class="grid-container">
+        <h2 id="content-title" class="font-sans-xl margin-top-0 margin-bottom-4">Content</h2>
+        <div class="grid-row grid-gap-6">
+          <div class="tablet:grid-col-6"><p class="measure-3 margin-top-0">Carefully align Cloud.gov branded content with our brand values, which communicates our value and helps us more effectively serve our customers. Adapt the formality and personalization of content to fit the needs of the audience and the type of message.</p></div>
+          <div class="tablet:grid-col-6 font-sans-sm"><BrandChecklist items={contentRules} uppercaseLabels /></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="usa-section bg-primary-lightest" aria-labelledby="illustrations-title">
+      <div class="grid-container">
+        <h2 id="illustrations-title" class="font-sans-xl margin-top-0 margin-bottom-4">Illustrations and Icons</h2>
+        <p class="measure-5">Cloud.gov uses in-house illustrations as part of our brand package to subtly communicate our areas of work and to create informational diagrams. We use icons as symbols representing an action or object, and to quickly and clearly communicate information.</p>
+        <h3 class="brand-scale-heading-3 text-bold margin-top-5 margin-bottom-3">Illustration Usage</h3>
+        <div class="grid-row grid-gap-6 flex-align-start padding-bottom-5">
+          <div class="tablet:grid-col-8 font-sans-sm"><BrandChecklist items={illustrationUsage} uppercaseLabels flushEnds /></div>
+          <div class="tablet:grid-col-4"><img src={usageIllustration.src} alt="Blue-and-white isometric collection of a paintbrush, shield, bar chart, document, wrench, Liberty Bell, Washington Monument, padlock, and checklist." class="display-block width-full height-auto border-1px border-primary padding-2" loading="lazy" /></div>
+        </div>
+        <h3 class="brand-scale-heading-3 text-bold margin-top-5 margin-bottom-3">Illustration Creation</h3>
+        <div class="grid-row grid-gap-6 flex-align-start">
+          <div class="tablet:grid-col-8 font-sans-sm"><BrandChecklist items={illustrationCreation} uppercaseLabels flushEnds /></div>
+          <div class="tablet:grid-col-4"><img src={creationIllustration.src} alt="Blue-and-white illustration collection arranged on a dashed orthographic perspective grid." class="display-block width-full height-auto border-1px border-primary" loading="lazy" /></div>
+        </div>
+        <h3 class="brand-scale-heading-3 text-bold margin-top-5 margin-bottom-3">Icons</h3>
+        <div class="grid-row grid-gap-6">
+          <div class="tablet:grid-col-8 font-sans-sm"><BrandChecklist items={iconRules} uppercaseLabels /></div>
+          <div class="tablet:grid-col-4">
+            <div class="border-1px border-primary padding-3">
+              <h4 class="brand-scale-heading-3 text-bold margin-top-0 margin-bottom-3">Icons vs. Illustrations</h4>
+              <ul class="usa-icon-list">
+                <li class="usa-icon-list__item margin-bottom-3">
+                  <div class="usa-icon-list__icon margin-right-2"><img src={documentIcon.src} alt="" class="width-5 height-auto" loading="lazy" /></div>
+                  <div class="usa-icon-list__content"><strong>Icons</strong> are simple, symbolic, and designed for clarity even at small sizes.</div>
+                </li>
+                <li class="usa-icon-list__item">
+                  <div class="usa-icon-list__icon margin-right-2"><img src={checklistIllustration.src} alt="" class="width-5 height-auto" loading="lazy" /></div>
+                  <div class="usa-icon-list__content"><strong>Illustrations</strong> are detailed and are typically displayed larger than icons.</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Subscribe {...sitewide.newsletter} />
+</Layout>
+
+<style>
+  /* Shared rows keep paired content aligned even when descriptions wrap. */
+  .brand-logo-columns { display: grid; gap: 2rem; }
+  @media (min-width: 40em) {
+    .brand-logo-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; }
+    .brand-logo-column { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+  }
+  /* Exact reference sizes are not available in the site's USWDS type tokens. */
+  .brand-scale-hero { font-size: 4rem; }
+  .brand-scale-page { font-size: 3rem; }
+  .brand-scale-heading-1 { font-size: 2.5rem; }
+  .brand-scale-heading-2 { font-size: 2rem; }
+  .brand-scale-heading-3 { font-size: 1.5rem; }
+  .brand-scale-body { font-size: 1rem; }
+</style>
+
