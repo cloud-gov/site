@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
-    "astro": "^7.4.2",
+    "astro": "^7.5.0",
     "lit": "^3.3.0",
     "rollup-plugin-copy": "^3.5.0"
   },
