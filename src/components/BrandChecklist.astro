@@ -1,0 +1,23 @@
+---
+interface Props {
+  items: { text: string; correct: boolean; link?: { text: string; url: string }; suffix?: string }[];
+  uppercaseLabels?: boolean;
+  flushEnds?: boolean;
+}
+
+const { items, uppercaseLabels = false, flushEnds = false } = Astro.props;
+const sprite = `${import.meta.env.BASE_URL}assets/uswds/img/sprite.svg`;
+---
+
+<ul class={`usa-icon-list ${flushEnds ? 'margin-y-0' : ''}`}>
+  {items.map(({ text, correct, link, suffix }, index) => (
+    <li class={`usa-icon-list__item ${flushEnds && index === items.length - 1 ? 'margin-bottom-0' : 'margin-bottom-2'}`}>
+      <div class={`usa-icon-list__icon ${correct ? 'text-success' : 'text-error'}`}>
+      <svg class="usa-icon" aria-hidden="true" focusable="false">
+        <use href={`${sprite}#${correct ? 'check_circle' : 'cancel'}`} />
+      </svg>
+      </div>
+      <div class="usa-icon-list__content"><strong class={uppercaseLabels ? (correct ? 'text-success' : 'text-error') : undefined}>{uppercaseLabels ? (correct ? 'DO: ' : 'DON’T: ') : (correct ? 'Do: ' : 'Don’t: ')}</strong>{text}{link && <> <a class="usa-link" href={link.url}>{link.text}</a>{suffix}</>}</div>
+    </li>
+  ))}
+</ul>

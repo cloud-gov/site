@@ -45,6 +45,10 @@ export const footerProps = {
           text: "Open source policy",
           url: "https://open.gsa.gov/oss/",
         },
+        {
+          text: "Brand guidelines",
+          url: "brand-guidlines",
+        },
       ],
     },
   ],
