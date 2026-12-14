@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="500" viewBox="0 0 600 500" fill="none">
+<defs><pattern id="perspective-grid" width="120" height="90" patternUnits="userSpaceOnUse"><path d="M0 0V90M60 0V90M0 0 120 90M120 0 0 90" fill="none" stroke="#aeb9c3" stroke-width="1.5" stroke-dasharray="9 10"/></pattern></defs><rect width="600" height="500" fill="url(#perspective-grid)"/>
+  <!-- Illustration collage with an orthographic perspective grid for the creation example. -->
+  <g stroke="#242424" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Paintbrush -->
+    <g transform="translate(110 45) skewY(30)">
+      <path d="M0 0 9-6 69-6 69 70 9 124 0 124Z" fill="white"/>
+      <path d="M60 0 69-6V70L60 76Z" fill="#0050D8"/>
+      <path d="M0 0H60V53L52 49V36L44 32V50L35 45V29L26 25V44L17 39V24L8 20V35L0 31Z" fill="#0050D8"/>
+      <path d="M0 53 60 53V76L37 87V119H23V87L0 76Z" fill="white"/>
+      <ellipse cx="30" cy="108" rx="3" ry="5"/>
+      <path d="M8 3V20M17 3V24M26 3V25M35 3V29M44 3V32M52 3V36"/>
+    </g>
+    <!-- Shield -->
+    <g transform="translate(310 35) skewY(30)">
+      <path d="M0 0 9-6 49-6 70 9V55Q68 90 35 113L0 63Z" fill="white"/>
+      <path d="M0 0H40L61 15V61Q54 93 30 111Q7 85 0 60Z" fill="white"/>
+      <path d="M30 0 40 0 61 15V50H30ZM0 50H30V111Q7 85 0 60Z" fill="#0050D8"/>
+      <path d="M30 0V111M0 50H61"/>
+    </g>
+    <!-- Bar chart -->
+    <g transform="translate(450 90) skewY(30)">
+      <path d="M0 0 8-5H105V101L97 106Z" fill="white"/>
+      <path d="M0 0H97V106H0Z" fill="white"/>
+      <path d="M8 8H88V95H8Z"/>
+      <path d="M18 90V45H28V90ZM43 90V25H53V90ZM68 90V38H78V90Z" fill="#0050D8"/>
+      <path d="M28 45 33 42V87L28 90M53 25 58 22V87L53 90M78 38 83 35V87L78 90" fill="#8CB8F3"/>
+      <path d="M10 22H15M10 35H15M10 48H15M10 61H15M10 74H15"/>
+    </g>
+    <!-- Document -->
+    <g transform="translate(48 175) skewY(30)">
+      <path d="M0 0 7-5H47V122L40 127Z" fill="#0050D8"/>
+      <path d="M0 0H40V127H0Z" fill="white"/>
+      <path d="M5 7H34M5 12H34M6 45H33M6 50H27M6 78H33M6 83H27M6 107H33M6 112H23"/>
+      <circle cx="10" cy="29" r="5"/><circle cx="10" cy="65" r="3"/><circle cx="10" cy="94" r="3"/>
+    </g>
+    <!-- Wrench -->
+    <g transform="translate(262 175) skewY(20)">
+      <path d="M18 0 25-4V20L37 13V-5Q55 2 54 23L39 42V109Q57 120 52 140L38 144V124L25 130V150Q5 145 6 125L20 109V43Q0 28 5 10L18 0Z" fill="#0050D8"/>
+      <path d="M11 2V23L25 18V0Q43 8 43 26L32 43V109Q47 120 44 137L31 144V124L18 130V150Q-1 141 0 124L13 108V42Q-6 29-2 12Z" fill="white"/>
+    </g>
+    <!-- Liberty Bell -->
+    <g transform="translate(405 267)">
+      <path d="M-9-32 62-6 65 16-8-10Z" fill="#0050D8"/>
+      <path d="M-9-32-3-37 68-11 62-6Z" fill="white"/>
+      <path d="M-2-33V-8M9-29V-4M20-25V0M31-21V4M42-17V8M53-13V12"/>
+      <path d="M14 5Q33-3 48 12L45 32Q45 63 62 74Q69 82 60 89Q37 108 7 88Q-1 81 7 74Q23 60 19 30Z" fill="white"/>
+      <ellipse cx="32" cy="11" rx="17" ry="8" fill="white"/>
+      <path d="M12 75Q32 89 58 76M7 83Q32 103 62 83M33 23 29 42 37 55 33 75"/>
+    </g>
+    <!-- Washington Monument -->
+    <g transform="translate(168 372)">
+      <ellipse cx="0" cy="41" rx="37" ry="19" fill="white"/>
+      <ellipse cx="0" cy="39" rx="30" ry="14"/>
+      <path d="M-10 38-7-102 0-123 9-103 13 37 0 47Z" fill="white"/>
+      <path d="M0-123 9-103 13 37 0 47V-100Z" fill="#0050D8"/>
+      <path d="M-7-102 0-100 9-103"/>
+      <path d="M-29 29V9M-22 22V2M-15 20V0M20 22V4M28 29V13M-30 17-26 15M-23 10-19 8M19 12 23 14M27 21 31 23"/>
+    </g>
+    <!-- Padlock -->
+    <g transform="translate(288 357) skewY(30)">
+      <path d="M0 0 12-7H68V73L56 80Z" fill="#0050D8"/>
+      <path d="M0 0H56V80H0Z" fill="white"/>
+      <path d="M12 6V-30Q12-63 32-63Q52-63 52-31V5L44 10V-30Q44-53 32-53Q20-53 20-30V10Z" fill="white"/>
+      <path d="M15 5V-30Q15-59 33-59Q48-59 48-30V7"/>
+      <path d="M20 38A8 8 0 1 1 33 44L36 59H24L27 44Q20 43 20 38Z" fill="#242424"/>
+    </g>
+    <!-- Checklist -->
+    <g transform="translate(492 325) skewY(30)">
+      <path d="M0 0 7-5H63Q70-5 70 2V119L63 124H0Z" fill="#0050D8"/>
+      <rect width="63" height="124" rx="5" fill="#0050D8"/>
+      <path d="M7 10H56V113H7Z" fill="white"/>
+      <path d="M18-8 25-12H45V8L38 12H18Z" fill="white"/>
+      <path d="M18-8H38V12H18Z" fill="white"/>
+      <path d="M13 31H23V43H13ZM13 56H23V68H13ZM13 81H23V93H13Z"/>
+      <path d="M15 34 19 38 26 28M15 59 19 63 26 53M15 84 19 88 26 78M30 34H49M30 41H45M30 59H49M30 66H45M30 84H49M30 91H45"/>
+    </g>
+  </g>
+</svg>
