@@ -78,23 +78,23 @@ const iconRules = [
 
 <Layout title="Cloud.gov Brand Guidelines" description="Guidelines for Cloud.gov logos, colors, typography, content, illustrations, and icons.">
   <main id="main-content" class="text-base-darkest brand-scale-heading-3">
-    <section class="usa-section bg-primary-lightest" aria-labelledby="brand-title">
+    <section class="usa-section padding-y-5 tablet:padding-y-8 bg-primary-lightest" aria-labelledby="brand-title">
       <div class="grid-container">
         <h1 id="brand-title" class="font-sans-3xl margin-top-0 margin-bottom-2">Cloud.gov Brand Guidelines</h1>
         <p class="measure-5 margin-bottom-0">These core brand elements help us communicate the identity of Cloud.gov clearly and consistently.</p>
       </div>
     </section>
 
-    <section class="usa-section" aria-labelledby="logos-title">
+    <section class="usa-section padding-y-5 tablet:padding-y-8" aria-labelledby="logos-title">
       <div class="grid-container">
         <h2 id="logos-title" class="font-sans-xl margin-top-0 margin-bottom-4">Logos</h2>
         <div class="brand-logo-columns">
-          <div class="brand-logo-column padding-y-4">
+          <div class="brand-logo-column padding-top-0 padding-bottom-4">
             <h3 class="brand-scale-heading-3 text-bold margin-top-0 margin-bottom-2">Primary logos</h3>
             <p class="measure-3 margin-top-0 margin-bottom-4">Use the primary horizontal logos on white or light-colored backgrounds to create sufficient contrast and ensure readability.</p>
             {logos.map((logo) => <div class="display-flex flex-align-center padding-y-3"><img src={logo.src} alt={logo.name} class="display-block height-8 width-auto maxw-full" /></div>)}
           </div>
-          <div class="brand-logo-column bg-base-darkest text-white padding-4">
+          <div class="brand-logo-column bg-base-darkest text-white padding-4 margin-top-neg-4">
             <h3 class="brand-scale-heading-3 text-bold margin-top-0 margin-bottom-2">Logos for dark backgrounds</h3>
             <p class="measure-3 margin-top-0 margin-bottom-4">Use the logos with white text on dark backgrounds to create sufficient contrast and ensure readability.</p>
             {logos.map((logo) => <div class="display-flex flex-align-center padding-y-3"><img src={`${base}assets/img/brand-guidelines/${logo.alignedReverse}`} alt={`${logo.name}, reverse logo`} class="display-block height-8 width-auto maxw-full" /></div>)}
@@ -103,14 +103,14 @@ const iconRules = [
       </div>
     </section>
 
-    <section class="usa-section bg-primary-lightest" aria-labelledby="usage-title">
+    <section class="usa-section padding-y-5 tablet:padding-y-8 bg-primary-lightest" aria-labelledby="usage-title">
       <div class="grid-container">
         <h2 id="usage-title" class="font-sans-xl margin-top-0 margin-bottom-4">Logo Usage</h2>
         <h3 class="brand-scale-heading-3 text-bold">Correct usage</h3>
         <p class="measure-5">Use the logos, unaltered, on solid-color backgrounds that provide sufficient contrast. Use a contrast ratio of at least 4.5:1 for surrounding text.</p>
         <div class="grid-row grid-gap-3">
           {correctExamples.map((example) => (
-            <div class="tablet:grid-col-4 margin-bottom-3">
+            <div class="tablet:grid-col-4 margin-bottom-5 tablet:margin-bottom-3">
               <div class="border-1px border-success border-bottom-05">
                 <img src={`${base}assets/img/brand-guidelines/${example.image}`} alt="Cloud.gov logo" class="display-block width-full height-auto" width="480" height="210" loading="lazy" />
               </div>
@@ -121,7 +121,7 @@ const iconRules = [
         <h3 class="brand-scale-heading-3 text-bold margin-top-4">Incorrect Usage Examples</h3>
         <div class="grid-row grid-gap-3">
           {incorrectExamples.map((example) => (
-            <div class="tablet:grid-col-4 margin-bottom-3">
+            <div class="tablet:grid-col-4 margin-bottom-5 tablet:margin-bottom-3">
               <div class="border-1px border-error border-bottom-05">
                 <img src={`${base}assets/img/brand-guidelines/${example.image}`} alt={`Incorrect usage: ${example.text}`} class="display-block width-full height-auto" width="480" height="210" loading="lazy" />
               </div>
@@ -132,14 +132,14 @@ const iconRules = [
       </div>
     </section>
 
-    <section class="usa-section" aria-labelledby="colors-title">
+    <section class="usa-section padding-y-5 tablet:padding-y-8" aria-labelledby="colors-title">
       <div class="grid-container">
         <h2 id="colors-title" class="font-sans-xl margin-top-0 margin-bottom-4">Brand Colors</h2>
         <h3 class="brand-scale-heading-3 text-bold">Color Harmony</h3>
         <p class="measure-5">All Cloud.gov brands use a monochromatic color harmony. Tints and shades of the primary brand color are permitted and used regularly, as well.</p>
         <div class="grid-row grid-gap-4 margin-top-4">
           {palettes.map((palette) => (
-            <div class="tablet:grid-col-4 margin-bottom-4 tablet:margin-bottom-0">
+            <div class="tablet:grid-col-4 margin-bottom-5 tablet:margin-bottom-0">
               <h4 class="brand-scale-heading-3 text-bold margin-top-0 margin-bottom-1">{palette.name}</h4>
               <p class="font-sans-xs text-bold margin-y-1">Base Color</p>
               <svg class="display-block width-full height-4" aria-hidden="true" focusable="false"><rect width="100%" height="100%" fill={palette.color} /></svg>
@@ -156,7 +156,7 @@ const iconRules = [
       </div>
     </section>
 
-    <section class="usa-section bg-primary-lightest" aria-labelledby="typography-title">
+    <section class="usa-section padding-y-5 tablet:padding-y-8 bg-primary-lightest" aria-labelledby="typography-title">
       <div class="grid-container">
         <h2 id="typography-title" class="font-sans-xl margin-top-0 margin-bottom-4">Typography</h2>
         <p>The Cloud.gov logos use the typeface Avenir. Avenir is available with a license from Adobe. The official typeface used by Cloud.gov is Inter. Inter’s contemporary, sans-serif design prioritizes legibility.</p>
@@ -186,34 +186,34 @@ const iconRules = [
       </div>
     </section>
 
-    <section class="usa-section" aria-labelledby="content-title">
+    <section class="usa-section padding-y-5 tablet:padding-y-8" aria-labelledby="content-title">
       <div class="grid-container">
         <h2 id="content-title" class="font-sans-xl margin-top-0 margin-bottom-4">Content</h2>
         <div class="grid-row grid-gap-6">
           <div class="tablet:grid-col-6"><p class="measure-3 margin-top-0">Carefully align Cloud.gov branded content with our brand values, which communicates our value and helps us more effectively serve our customers. Adapt the formality and personalization of content to fit the needs of the audience and the type of message.</p></div>
-          <div class="tablet:grid-col-6 font-sans-sm"><BrandChecklist items={contentRules} uppercaseLabels /></div>
+          <div class="tablet:grid-col-6 font-sans-sm margin-top-4 tablet:margin-top-0"><BrandChecklist items={contentRules} uppercaseLabels /></div>
         </div>
       </div>
     </section>
 
-    <section class="usa-section bg-primary-lightest" aria-labelledby="illustrations-title">
+    <section class="usa-section padding-y-5 tablet:padding-y-8 bg-primary-lightest" aria-labelledby="illustrations-title">
       <div class="grid-container">
         <h2 id="illustrations-title" class="font-sans-xl margin-top-0 margin-bottom-4">Illustrations and Icons</h2>
         <p class="measure-5">Cloud.gov uses in-house illustrations as part of our brand package to subtly communicate our areas of work and to create informational diagrams. We use icons as symbols representing an action or object, and to quickly and clearly communicate information.</p>
         <h3 class="brand-scale-heading-3 text-bold margin-top-5 margin-bottom-3">Illustration Usage</h3>
         <div class="grid-row grid-gap-6 flex-align-start padding-bottom-5">
           <div class="tablet:grid-col-8 font-sans-sm"><BrandChecklist items={illustrationUsage} uppercaseLabels flushEnds /></div>
-          <div class="tablet:grid-col-4"><img src={usageIllustration.src} alt="Blue-and-white isometric collection of a paintbrush, shield, bar chart, document, wrench, Liberty Bell, Washington Monument, padlock, and checklist." class="display-block width-full height-auto border-1px border-primary padding-2" loading="lazy" /></div>
+          <div class="tablet:grid-col-4 margin-top-4 tablet:margin-top-0"><img src={usageIllustration.src} alt="Blue-and-white isometric collection of a paintbrush, shield, bar chart, document, wrench, Liberty Bell, Washington Monument, padlock, and checklist." class="display-block width-full height-auto border-1px border-primary padding-2" loading="lazy" /></div>
         </div>
         <h3 class="brand-scale-heading-3 text-bold margin-top-5 margin-bottom-3">Illustration Creation</h3>
         <div class="grid-row grid-gap-6 flex-align-start">
           <div class="tablet:grid-col-8 font-sans-sm"><BrandChecklist items={illustrationCreation} uppercaseLabels flushEnds /></div>
-          <div class="tablet:grid-col-4"><img src={creationIllustration.src} alt="Blue-and-white illustration collection arranged on a dashed orthographic perspective grid." class="display-block width-full height-auto border-1px border-primary" loading="lazy" /></div>
+          <div class="tablet:grid-col-4 margin-top-4 tablet:margin-top-0"><img src={creationIllustration.src} alt="Blue-and-white illustration collection arranged on a dashed orthographic perspective grid." class="display-block width-full height-auto border-1px border-primary" loading="lazy" /></div>
         </div>
         <h3 class="brand-scale-heading-3 text-bold margin-top-5 margin-bottom-3">Icons</h3>
         <div class="grid-row grid-gap-6">
           <div class="tablet:grid-col-8 font-sans-sm"><BrandChecklist items={iconRules} uppercaseLabels /></div>
-          <div class="tablet:grid-col-4">
+          <div class="tablet:grid-col-4 margin-top-4 tablet:margin-top-0">
             <div class="border-1px border-primary padding-3">
               <h4 class="brand-scale-heading-3 text-bold margin-top-0 margin-bottom-3">Icons vs. Illustrations</h4>
               <ul class="usa-icon-list">
@@ -249,5 +249,10 @@ const iconRules = [
   .brand-scale-heading-2 { font-size: 2rem; }
   .brand-scale-heading-3 { font-size: 1.5rem; }
   .brand-scale-body { font-size: 1rem; }
+  @media (max-width: 800px) {
+    /* Keep subsection headings smaller than the site's mobile section titles. */
+    h3.brand-scale-heading-3,
+    h4.brand-scale-heading-3 { font-size: 1.25rem; }
+  }
 </style>
 

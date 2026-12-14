@@ -47,7 +47,7 @@ export const footerProps = {
         },
         {
           text: "Brand guidelines",
-          url: "brand-guidlines",
+          url: "design",
         },
       ],
     },
